@@ -1,0 +1,63 @@
+1. get a list of all node, npm and nvm commands
+2. installation of nodejs (why lts ?)
+3. npm init
+4. create entry file of the project that is index.js
+5. install dependencies and write what they do and why they are needed
+    npm i express bcryptjs cookie-parser cors helmet joi jsonwebtoken mongoose nodemailer
+6. modify scripts in package.json, provide a start and dev command, also create a file .env
+    "scripts": {
+        "start": "node --env-file=.env index.js",
+        "dev": "node --watch --trace-warnings --env-file=.env index.js"
+    },
+    explain everything happening here about what is start and dev here including watch and trace warnings
+    also explain .env file and why do we need it and how does it work
+7. run npm run dev 
+8. explain folder structure and what does the name of the folder represent and why we shouldnt keep everything in one file
+9. create .gitignore file and add .env, explain why we created gitignore and why we shouldnt push .env to github 
+10. create an express server in index.js, create a get endpoint sending json data as a response and write app.use(express.json()) to specify we are sending json data
+11. what other arguments are usually added in app.use(), understand app.use() deeply
+12. in index.js, use app.listen(). add PORT in env file and specify that PORT env variable in the argument of app.listen()
+13. test the get api endpoint in postman 
+14. use cookie-parser, cors, helmet in app.use() in index.js 
+15. write app.use(express.urlencoded({extended: true})), explain what it does and why needed
+16. establish a database in mongodb atlas, specify the database uri to .env and connect to the database using mongoose in index.js 
+17. connection to db is established using mongoose.connect by specifying uri from .env and using promises
+    (why promises are used here, explain complete workflow here what is done and why)
+18. create a file in models folder named usersModel.js
+19. import mongoose, create a database schema (email, password, verified etc etc), define properties of these fields, explain what is select and default, export the model and name it User.
+20. create postsModel.js file in models folder and define schema (title, description)
+21. explain different types of properties such as required, trim, minLength etc can be set on a field
+22. explain type: mongoose.Schema.Types.ObjectId, ref: 'User', and other types of values that can be passed here
+23. create a router in authRouter.js file and define a route for signup, import signup function from controllers
+24. create a file named authController in controllers and define signup function
+25. create validator.js file in middlewares for input validation and use it in authController
+26. explain how joi works here
+27. create hashing.js in utils folder to implement a function that will hash the user given password
+28. understand the working of bcryptjs and hash function
+29. implement signin functions in middlewares and controllers
+30. Meaning of this syntax : const existingUser = await User.findOne({email}).select('+password');
+31. create a function named hashValidation that compares user given password with password stored in db in hashing.js file
+32. use hashValidation in authController
+33. create token using jsonwebtoken
+34. send cookie containing the token to user
+35. understand and explain everything regarding token and cookie
+36. add expiry to tokens
+37. why expiry is 8 hours and what is industry standard and why ?
+38. implement a function in authController to send verification mail to user
+39. create sendMail.js in utils folder to use nodemailer
+40. set app password in gmail account to be used to send email
+41. using bcryptjs to encrypt a string is very memory consuming so we will use createHmac from crypto module to process and store verification code 
+42. understand this syntax: const result = createHmac('sha256', key).update(value).digest('hex');
+43. implement and understand the logic to verify with the code sent to user
+44. signout, send verification code and verify the account shouldnt be done without token 
+    so create a file named identification.js in middlewares and add that functionality using jsonwebtoken
+45. ask a question that sendMail should be in utils or middlewares ?
+46. exports.identifier = (req,res,next) => {} what is next here ?
+47. understand the logic of identification.js in middlewares
+48. implement and understand changePassword function in authController and update it in routes
+49. implement and understand forgotPassword function in authController and update it in routes
+50. authentication work is finished
+51. create postsRouter in routers folder to implement routing for posts functionality
+52. update the index.js file to include the router
+53. create postsController in controllers folder that will contain logic about serving posts to the user
+
